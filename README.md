@@ -22,10 +22,24 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-198100?style=for-the-badge" alt="Licença MIT" /></a>
 </p>
 
-> **Demo online:** _em breve — adicione aqui a URL da demo após o deploy._  
+> **[Experimentar a demo online do StockOS](https://danielsartoreli.github.io/controle-estoque-ti/)** — navegue por uma versão de consulta com 25 ativos fictícios, sem cadastro, login, backend ou acesso a dados de produção.  
 > Se este projeto ajudou você ou serviu de referência, deixe uma **Star** no repositório ou abra uma **Issue**!
 
 </div>
+
+---
+
+## Conheça o StockOS
+
+Capturas da demonstração funcional, usando exclusivamente dados fictícios.
+
+| Dashboard executivo | Inventário geral |
+| :---: | :---: |
+| [![Dashboard executivo](./docs/screenshots/dashboard.png)](./docs/screenshots/dashboard.png) | [![Inventário geral](./docs/screenshots/inventario.png)](./docs/screenshots/inventario.png) |
+| **Colaboradores & kits** | **Relatórios** |
+| [![Colaboradores e kits](./docs/screenshots/colaboradores.png)](./docs/screenshots/colaboradores.png) | [![Relatórios](./docs/screenshots/relatorios.png)](./docs/screenshots/relatorios.png) |
+
+A [demonstração pública](https://danielsartoreli.github.io/controle-estoque-ti/) é uma vitrine estática, somente para consulta. A instalação completa, com autenticação, persistência e operações de estoque, requer o backend e o banco configurados conforme as instruções abaixo.
 
 ---
 
