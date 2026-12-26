@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+npm-debug.log
+.git
+.gemini
+*.sql.bak
+backup.sql
+.env*
+.agent
+.agents
+.codex-push-staging

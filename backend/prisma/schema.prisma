@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String   @id @default(uuid())
+  nome       String
+  username   String   @unique
+  password   String
+  role       String   @default("user") // "admin" or "user"
+  visualizar Boolean  @default(true)
+  registrar  Boolean  @default(true)
+  gerenciar  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Novos campos:
+  email      String?  @unique
+  avatarUrl  String?
+  ativo      Boolean  @default(true)
+}
+
+model Item {
+  id           String   @id @default(uuid())
+  legacyId     Int?     @unique // ID antigo do Supabase para fazer os links
+  equipamento  String
+  categoria    String
+  modelo       String
+  ns           String
+  status       String   @default("ESTOQUE") // "ESTOQUE" or "SAÍDA"
+  destinatario String?
+  dataSaida    String?
+  dataCadastro String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Novos campos do Supabase e extras
+  imei         String?
+  observacoes  String?
+  departamento String?
+  valorCompra  Float?
+  garantia     String?
+  nfe          String?
+  dataCompra   String?
+  ip           String?
+  filial       String?
+
+  // Relações
+  movimentacoes Movimentacao[]
+  comodatos     Comodato[]
+  manutencoes   Manutencao[]
+}
+
+model Movimentacao {
+  id           String   @id @default(uuid())
+  legacyId     Int?     @unique
+  itemId       String
+  item         Item     @relation(fields: [itemId], references: [id])
+  dataSaida    String
+  dataRetorno  String?
+  destino      String
+  responsavel  String
+  status       String
+  notas        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Comodato {
+  id               String   @id @default(uuid())
+  legacyId         Int?     @unique
+  itemId           String
+  item             Item     @relation(fields: [itemId], references: [id])
+  colaboradorNome  String
+  cpf              String?
+  rg               String?
+  cargo            String?
+  data             String
+  status           String
+  arquivoUrl       String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Settings {
+  id        String   @id @default("global")
+  apiKey    String?
+  aiModel   String?
+  updatedAt DateTime @updatedAt
+}
+
+model Manutencao {
+  id                 String   @id @default(uuid())
+  itemId             String
+  item               Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  fornecedor         String
+  defeito            String
+  dataEnvio          DateTime
+  previsaoRetorno    DateTime?
+  dataRetorno        DateTime?
+  custo              Float?
+  resolvido          Boolean?
+  estadoOrigem       String
+  destinatarioOrigem String?
+  departamentoOrigem String?
+  status             String   @default("ABERTA")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}

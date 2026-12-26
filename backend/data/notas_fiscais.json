@@ -1,0 +1,99 @@
+{
+  "notas_fiscais": [
+    {
+      "numero_nf": "NF-DEMO-1001",
+      "data_emissao": "2026-03-10",
+      "fornecedor": {
+        "cnpj": "00.000.000/0001-91",
+        "municipio": "São Paulo - SP"
+      },
+      "destinatario": {
+        "nome": "STOCKOS DEMO TECNOLOGIA LTDA",
+        "documento": "00.000.000/0001-00"
+      },
+      "valor_total_nf": 31740.00,
+      "itens": [
+        {
+          "codigo_produto": "NB-LEN-001",
+          "descricao": "Notebook Lenovo V15 G4 Intel Core i5 16GB SSD 512GB 15.6 Full HD",
+          "categoria": "Notebook",
+          "quantidade": 3,
+          "valor_unitario": 4460.00,
+          "custo_unitario_efetivo": 4460.00,
+          "valor_total_item": 13380.00,
+          "numeros_serie": ["SN-DEMO-LV-001", "SN-DEMO-LV-002", "SN-DEMO-LV-003"]
+        },
+        {
+          "codigo_produto": "NB-DEL-001",
+          "descricao": "Notebook Dell Pro Core 5 16GB DDR5 SSD 512GB Tela 16 Full HD",
+          "categoria": "Notebook",
+          "quantidade": 3,
+          "valor_unitario": 6120.00,
+          "custo_unitario_efetivo": 6120.00,
+          "valor_total_item": 18360.00,
+          "numeros_serie": ["SN-DEMO-DL-001", "SN-DEMO-DL-002", "SN-DEMO-DL-003"]
+        }
+      ]
+    },
+    {
+      "numero_nf": "NF-DEMO-1002",
+      "data_emissao": "2026-03-18",
+      "fornecedor": {
+        "cnpj": "00.000.000/0002-72",
+        "municipio": "Campinas - SP"
+      },
+      "destinatario": {
+        "nome": "STOCKOS DEMO TECNOLOGIA LTDA",
+        "documento": "00.000.000/0001-00"
+      },
+      "valor_total_nf": 3129.50,
+      "itens": [
+        {
+          "codigo_produto": "VOIP-DP-722",
+          "descricao": "DP722 - Telefone DECT IP Sem Fio HD",
+          "categoria": "Telefonia",
+          "quantidade": 10,
+          "valor_unitario": 312.95,
+          "custo_unitario_efetivo": 312.95,
+          "valor_total_item": 3129.50,
+          "numeros_serie": []
+        }
+      ]
+    },
+    {
+      "numero_nf": "NF-DEMO-1003",
+      "data_emissao": "2026-03-27",
+      "fornecedor": {
+        "cnpj": "00.000.000/0003-53",
+        "municipio": "Belo Horizonte - MG"
+      },
+      "destinatario": {
+        "nome": "STOCKOS DEMO TECNOLOGIA LTDA",
+        "documento": "00.000.000/0001-00"
+      },
+      "valor_total_nf": 3048.75,
+      "itens": [
+        {
+          "codigo_produto": "MON-TV-22",
+          "descricao": "Monitor Lenovo ThinkVision 21.5 Full HD",
+          "categoria": "Monitor",
+          "quantidade": 5,
+          "valor_unitario": 509.75,
+          "custo_unitario_efetivo": 509.75,
+          "valor_total_item": 2548.75,
+          "numeros_serie": ["SN-DEMO-MN-001", "SN-DEMO-MN-002", "SN-DEMO-MN-003", "SN-DEMO-MN-004", "SN-DEMO-MN-005"]
+        },
+        {
+          "codigo_produto": "KIT-KM-01",
+          "descricao": "Kit Teclado + Mouse Corporativo USB",
+          "categoria": "Periféricos",
+          "quantidade": 5,
+          "valor_unitario": 100.00,
+          "custo_unitario_efetivo": 100.00,
+          "valor_total_item": 500.00,
+          "numeros_serie": []
+        }
+      ]
+    }
+  ]
+}

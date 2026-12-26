@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="StockOS">
+  <rect x="2" y="2" width="44" height="44" rx="10" fill="#1b1b1b"/>
+  <path d="M15 18.5L24 13.5L33 18.5V29.5L24 34.5L15 29.5V18.5Z" fill="none" stroke="#f1f1f1" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M15 18.5L24 24L33 18.5M24 24V34.5" fill="none" stroke="#f1f1f1" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

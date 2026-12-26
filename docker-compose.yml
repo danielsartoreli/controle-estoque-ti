@@ -1,0 +1,45 @@
+services:
+  db:
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password
+    restart: always
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?MYSQL_DATABASE must be configured}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD must be configured}
+      MYSQL_USER: ${MYSQL_USER:?MYSQL_USER must be configured}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD must be configured}
+    volumes:
+      - ./database:/docker-entrypoint-initdb.d
+      - mysql_data:/var/lib/mysql
+
+  backend:
+    build: ./backend
+    restart: always
+    environment:
+      DB_HOST: db
+      DB_USER: ${MYSQL_USER:?MYSQL_USER must be configured}
+      DB_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD must be configured}
+      DB_NAME: ${MYSQL_DATABASE:?MYSQL_DATABASE must be configured}
+      DATABASE_URL: "file:/data/dev.db"
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3004,http://localhost:3001}
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+      NVIDIA_MODEL: ${NVIDIA_MODEL:-nvidia/nemotron-4-340b-instruct}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be configured}
+    ports:
+      - "${PORT_BACKEND:-3100}:3000"
+    depends_on:
+      - db
+    volumes:
+      - sqlite_data:/data
+
+  app:
+    build: ./frontend
+    restart: always
+    ports:
+      - "${PORT_APP:-3004}:8080"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:
+  sqlite_data:
