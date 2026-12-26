@@ -1,67 +1,139 @@
-# StockOS — Gestão de Ativos e Inventário de TI
+<div align="center">
 
-[![Stars](https://img.shields.io/github/stars/danielsartoreli/controle-estoque-ti?style=flat-square)](https://github.com/danielsartoreli/controle-estoque-ti/stargazers)
-[![Forks](https://img.shields.io/github/forks/danielsartoreli/controle-estoque-ti?style=flat-square)](https://github.com/danielsartoreli/controle-estoque-ti/network/members)
-[![Issues](https://img.shields.io/github/issues/danielsartoreli/controle-estoque-ti?style=flat-square)](https://github.com/danielsartoreli/controle-estoque-ti/issues)
-![React 19](https://img.shields.io/badge/React-19-1b1b1b?style=flat-square)
-![Astryx Theme Neutral](https://img.shields.io/badge/Design-Astryx%20Neutral-1b1b1b?style=flat-square)
-![TypeScript](https://img.shields.io/badge/Backend-Express%20%2B%20Prisma-1b1b1b?style=flat-square)
+<img src="./frontend/public/stockos-icon.svg" alt="StockOS Logo" width="76" height="76" />
 
-> **Demo online:** _adicione aqui o link da sua demo (ex.: Vercel / Render) após publicar._  
-> Se este projeto te ajudou ou serviu de referência, deixe uma **Star** no repositório ou abra uma **Issue** com sugestões!
+# StockOS — Controle de Estoque e Inventário de TI
 
-Sistema completo para controle patrimonial de TI, rastreabilidade de ativos, movimentações, termos de comodato, monitoramento de impressoras, importação de NF-e e relatórios executivos (PDF/Excel).
+**Plataforma full-stack para gestão patrimonial de TI, rastreabilidade de ativos, movimentações, termos de comodato, monitoramento de impressoras, importação de NF-e e relatórios executivos.**
+
+<p>
+  <a href="https://github.com/danielsartoreli/controle-estoque-ti/stargazers">
+    <img src="https://img.shields.io/github/stars/danielsartoreli/controle-estoque-ti?style=for-the-badge&logo=github&color=1b1b1b&labelColor=262626" alt="GitHub Stars" />
+  </a>
+  <a href="https://github.com/danielsartoreli/controle-estoque-ti/network/members">
+    <img src="https://img.shields.io/github/forks/danielsartoreli/controle-estoque-ti?style=for-the-badge&logo=git&color=1b1b1b&labelColor=262626" alt="GitHub Forks" />
+  </a>
+  <a href="https://github.com/danielsartoreli/controle-estoque-ti/issues">
+    <img src="https://img.shields.io/github/issues/danielsartoreli/controle-estoque-ti?style=for-the-badge&color=0074e2&labelColor=262626" alt="GitHub Issues" />
+  </a>
+  <img src="https://img.shields.io/badge/Tests-23%20Passing-198100?style=for-the-badge&logo=vitest&logoColor=white&labelColor=262626" alt="Vitest Passing" />
+</p>
+
+> **Demo online:** _em breve — adicione aqui a URL da demo após o deploy._  
+> Se este projeto ajudou você ou serviu de referência, deixe uma **Star** no repositório ou abra uma **Issue**!
+
+</div>
 
 ---
 
-## Stack Principal
+## Tecnologias Utilizadas
 
-- **Frontend (`frontend/`):** React 19, Vite, Tailwind CSS v4, Framer Motion, Recharts, jsPDF, SheetJS (`xlsx`)
-- **Design System:** [Astryx Design](https://github.com/meta/astryx) (`@astryxdesign/core`, `@astryxdesign/theme-neutral`, `@stylexjs/stylex`) com paleta monocromática neutra (`light` e `dark`) e tipografia `Figtree`
-- **Backend (`backend/`):** Node.js, Express, TypeScript, Prisma ORM (SQLite/MySQL/PostgreSQL), JWT, bcryptjs, `express-rate-limit`, Zod
-- **Testes:** Vitest + React Testing Library
-- **Infraestrutura:** Docker, Nginx & Docker Compose
+### Frontend & Design System
+<p>
+  <img src="https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" />
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Astryx_Design-1b1b1b?style=for-the-badge&logo=meta&logoColor=white" alt="Astryx Design Neutral Theme" />
+  <img src="https://img.shields.io/badge/StyleX-111111?style=for-the-badge&logo=meta&logoColor=white" alt="StyleX" />
+  <img src="https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion" />
+  <img src="https://img.shields.io/badge/Recharts-22B5BF?style=for-the-badge&logo=chartdotjs&logoColor=white" alt="Recharts" />
+</p>
 
-## Funcionalidades
+### Backend & Banco de Dados
+<p>
+  <img src="https://img.shields.io/badge/Node.js_22-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Express-1b1b1b?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
+  <img src="https://img.shields.io/badge/Prisma_ORM-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma" />
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/JWT-1b1b1b?style=for-the-badge&logo=jsonwebtokens&logoColor=white" alt="JWT" />
+  <img src="https://img.shields.io/badge/Zod-3E67B1?style=for-the-badge&logo=zod&logoColor=white" alt="Zod" />
+</p>
 
-- **Dashboard e Métricas:** visão geral por categoria, status, capital alocado em campo/estoque e custos de manutenção.
-- **Inventário e Movimentações:** cadastro individual e em lote, alocação/devolução, trocas de equipamento (`swap`) e histórico por colaborador.
-- **Termos de Comodato:** emissão e impressão A4 de termos de responsabilidade.
-- **Impressoras e Monitoramento:** organização por filial/setor, importação CSV/Excel e suporte a verificação de conectividade/SNMP.
-- **Notas Fiscais (NF-e):** importação em lote via JSON demonstrativo (`backend/data/notas_fiscais.json`).
-- **Relatórios:** exportação para PDF e Excel (`.xlsx`) com resumo por colaborador.
-- **Assistente IA opcional:** proxy server-side configurável (chaves mascaradas e restritas a administradores).
+### Infraestrutura, Exportação & Testes
+<p>
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white" alt="Nginx" />
+  <img src="https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest" />
+  <img src="https://img.shields.io/badge/Testing_Library-E33332?style=for-the-badge&logo=testinglibrary&logoColor=white" alt="Testing Library" />
+  <img src="https://img.shields.io/badge/jsPDF-D32F2F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="jsPDF" />
+  <img src="https://img.shields.io/badge/SheetJS_(XLSX)-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" alt="SheetJS" />
+</p>
+
+---
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    User["Usuário (Browser)"] --> Frontend["Frontend React 19 + Astryx Neutral<br/>(Vite / Nginx)"]
+    Frontend -->|"/api (Proxy + CORS Allowlist)"| Security["Express Security Layer<br/>Headers · Rate Limit · JWT · RBAC"]
+    Security --> Routes["Rotas REST<br/>Auth · Users · Inventory · Transfers · Comodatos"]
+    Routes --> Prisma["Prisma ORM / SQL Parametrizado"]
+    Prisma --> DB[("SQLite / MySQL / PostgreSQL")]
+    Security -->|"/api/ai/chat (Proxy + Timeout)"| AI["Provedor IA (Opcional)"]
+```
+
+---
+
+## Principais Módulos
+
+| Módulo | Funcionalidades |
+| :--- | :--- |
+| **Dashboard Executivo** | KPIs financeiros (patrimônio total, capital em campo, estoque e manutenção), gráficos interativos por categoria e departamento. |
+| **Inventário Geral** | Cadastro individual e em lote, filtros por categoria/status/busca, saída em lote, devolução, manutenção e troca de equipamento (`swap`). |
+| **Colaboradores & Kits** | Visão consolidada por colaborador, valor total do kit alocado, auditoria e histórico de movimentações. |
+| **Impressoras** | Agrupamento por filial/setor, gestão de IPs/números de série e suporte a monitoramento SNMP/conectividade. |
+| **Relatórios (PDF & Excel)** | Exportação formatada em PDF (`jsPDF` + `autoTable`) e planilhas `.xlsx` com aba de resumo por colaborador. |
+| **Importação de NF-e** | Importação em lote via JSON com atualização automática por número de série e saneamento de valores unitários. |
+| **Tema Neutro (Light / Dark)** | Integrado ao `@astryxdesign/theme-neutral` (Meta Open Source) com tipografia `Figtree` e alto contraste. |
+
+---
+
+## Segurança Implementada
+
+| Camada | Proteção Aplicada |
+| :--- | :--- |
+| **Força Bruta & Rate Limit** | Rate limit global (`/api`: `300 req / 15 min`), duplo limite no login (`15` falhas/IP + `5` falhas por `IP + usuário` com normalização IPv6), limite no proxy de IA (`20 req / min`) e limite em operações em lote (`15 req / 15 min`). |
+| **Autenticação & RBAC** | JWT com validação de usuário ativo e permissões no banco a cada requisição (revogação imediata), `requireAdmin` para usuários/configurações e `requirePermission` (`registrar` / `gerenciar`) nas rotas de escrita/exclusão. |
+| **SQL Injection** | 100% consultas parametrizadas (Prisma ORM e placeholders `?`/`$n` com validação estrita de identificadores). |
+| **SSRF, XSS & Injection** | Allowlist estrita de domínio no proxy de IA (`.nvidia.com`), validação estrita de alvos de rede antes de `ping`, allowlist contra *mass assignment* e ausência de `document.write`/`eval`. |
+| **Headers & Segredos** | `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `HSTS` em HTTPS (Express + Nginx), `x-powered-by`/`server_tokens` desativados, CORS restrito (`CORS_ORIGIN`) e mascaramento de chaves de API. |
+
+---
 
 ## Como Executar Localmente
 
 ### Pré-requisitos
-- Node.js 22+
-- npm
+- **Node.js 22+** e **npm**
 
 ### 1. Configurar variáveis de ambiente
-Copie `.env.example` para `.env` (e `backend/.env` ao rodar fora do Docker) e preencha ao menos `JWT_SECRET` (mínimo 32 caracteres) e as credenciais do administrador inicial (`ADMIN_NAME`, `ADMIN_USERNAME`, `ADMIN_PASSWORD` com 12+ caracteres).
-
 ```bash
 cp .env.example .env
 ```
+Preencha no `.env` (e em `backend/.env` ao rodar fora do Docker) ao menos:
+- `JWT_SECRET` (mínimo 32 caracteres)
+- `ADMIN_NAME`, `ADMIN_USERNAME` e `ADMIN_PASSWORD` (mínimo 12 caracteres)
 
 ### 2. Instalar dependências
 ```bash
+npm install
 npm --prefix frontend install
 npm --prefix backend install
 ```
 
-### 3. Preparar o banco e criar o administrador
+### 3. Preparar o banco, criar admin e carregar dados demo
 ```bash
 npm --prefix backend run start
-npm --prefix backend run create-admin
-# Opcional: importar notas fiscais fictícias de demonstração
-npm --prefix backend run import:nfe
+npm run create-admin
+npm run import:nfe
 ```
 
 ### 4. Iniciar o frontend
 ```bash
-npm --prefix frontend run dev
+npm run dev
 ```
 Acesse `http://localhost:3001/`.
 
@@ -70,25 +142,18 @@ Acesse `http://localhost:3001/`.
 docker-compose up -d --build
 ```
 
+---
+
 ## Testes e Build
 
 ```bash
 npm test
-npm --prefix frontend run build
+npm run build
 ```
 
-## Segurança
+---
 
-- **Anti-força bruta e Rate Limiting em camadas:**
-  - Global da API (`/api`): `300 req / 15 min` por IP.
-  - Login (`/api/auth/login`): duplo limite (`15` falhas/IP + `5` falhas por `IP + usuário` em 15 min) e respostas uniformes contra enumeração de contas.
-  - Proxy de IA (`/api/ai/chat`): `20 req / min` + timeout de 15s + validação estrita de mensagens e modelo.
-  - Operações em lote (`/bulk`, `/import-nfe`, `/fix-batch-prices`): `15 req / 15 min` e teto máximo de registros por requisição.
-- **Autenticação e RBAC:** validação de usuário ativo e permissões no banco a cada requisição autenticada (revogação imediata), `requireAdmin` para gestão de usuários/configurações e `requirePermission` (`registrar`/`gerenciar`) nas rotas de escrita/exclusão.
-- **Proteção contra SQL Injection, SSRF, XSS e Argument Injection:**
-  - Queries 100% parametrizadas (Prisma ORM e placeholders `?`/`$n` com validação de identificadores).
-  - Allowlist estrita de domínio contra SSRF no proxy de IA (`.nvidia.com`).
-  - Validação estrita de alvos de rede antes de comandos de diagnóstico (`ping`).
-  - Proteção contra mass assignment (allowlist de campos), sem `document.write` nem `eval`.
-- **Headers HTTP & Segredos:** `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `HSTS` em HTTPS (Express + Nginx), `x-powered-by`/`server_tokens` desativados, CORS por allowlist (`CORS_ORIGIN`) e mascaramento da `apiKey` (nunca exposta em texto plano).
-- **Dados públicos limpos:** nenhum `.env`, banco de produção ou dado corporativo real é versionado; todos os seeds e NF-es são fictícios.
+## Autor
+
+Desenvolvido por **Daniel Araya**  
+[![GitHub](https://img.shields.io/badge/GitHub-danielsartoreli-1b1b1b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/danielsartoreli)
