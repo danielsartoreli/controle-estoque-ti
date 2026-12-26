@@ -16,7 +16,10 @@
   <a href="https://github.com/danielsartoreli/controle-estoque-ti/issues">
     <img src="https://img.shields.io/github/issues/danielsartoreli/controle-estoque-ti?style=for-the-badge&color=0074e2&labelColor=262626" alt="GitHub Issues" />
   </a>
-  <img src="https://img.shields.io/badge/Tests-23%20Passing-198100?style=for-the-badge&logo=vitest&logoColor=white&labelColor=262626" alt="Vitest Passing" />
+  <a href="https://github.com/danielsartoreli/controle-estoque-ti/actions/workflows/ci.yml">
+    <img src="https://github.com/danielsartoreli/controle-estoque-ti/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI — Testes e build" />
+  </a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-198100?style=for-the-badge" alt="Licença MIT" /></a>
 </p>
 
 > **Demo online:** _em breve — adicione aqui a URL da demo após o deploy._  
@@ -150,6 +153,12 @@ docker-compose up -d --build
 npm test
 npm run build
 ```
+
+---
+
+## Licença
+
+O código original do StockOS está disponível sob a [licença MIT](./LICENSE). Dependências, marcas e demais materiais de terceiros conservam suas respectivas licenças e direitos.
 
 ---
 
