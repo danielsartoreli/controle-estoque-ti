@@ -35,6 +35,8 @@ jobs:
         run: npm --prefix frontend ci --ignore-scripts --no-audit --no-fund
       - name: Build static demo
         run: npm --prefix frontend run build:demo
+      - name: Test demo isolation
+        run: npm --prefix frontend run test:demo
       - name: Verify isolated demo output
         run: |
           test -f frontend/dist-demo/index.html
