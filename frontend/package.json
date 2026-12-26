@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:demo": "vite build --config vite.demo.config.js",
+    "test:demo": "node demo/verify.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

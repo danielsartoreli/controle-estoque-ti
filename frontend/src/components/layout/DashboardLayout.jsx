@@ -1,6 +1,6 @@
 import { LayoutDashboard, Boxes, Send, Settings, Sun, Moon, Users, LogOut, Printer, FileText } from "lucide-react";
 
-export function DashboardLayout({ view, setView, today, children, drawerOpen, setDrawerOpen, theme, toggleTheme, auth }) {
+export function DashboardLayout({ view, setView, today, children, drawerOpen, setDrawerOpen, theme, toggleTheme, auth, demoViews, logoSrc = "/stockos-logo-dark.svg" }) {
   const navItems = [
     { id: "dashboard", label: "Dashboard", icon: <LayoutDashboard size={18} /> },
     { id: "inventario", label: "Inventário Geral", icon: <Boxes size={18} /> },
@@ -16,7 +16,7 @@ export function DashboardLayout({ view, setView, today, children, drawerOpen, se
       <aside className="w-[260px] bg-brand border-r border-white/10 fixed h-screen left-0 top-0 flex flex-col p-6 z-40 shadow-2xl transition-colors duration-300 print:hidden">
         <div className="flex items-center gap-3 mb-10 mt-1">
           <img 
-            src="/stockos-logo-dark.svg" 
+            src={logoSrc}
             alt="StockOS" 
             width={189}
             height={48}
@@ -25,7 +25,7 @@ export function DashboardLayout({ view, setView, today, children, drawerOpen, se
         </div>
 
         <nav className="flex-1 space-y-2">
-          {navItems.map(btn => {
+          {navItems.filter(btn => !demoViews || demoViews.includes(btn.id)).map(btn => {
             const isActive = view === btn.id;
             return (
               <button
@@ -67,6 +67,7 @@ export function DashboardLayout({ view, setView, today, children, drawerOpen, se
               >
                 {theme === "light" ? <Moon size={14} /> : <Sun size={14} />}
               </button>
+              {!demoViews && <>
               <button 
                 onClick={() => setDrawerOpen(!drawerOpen)}
                 className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors tooltip"
@@ -81,6 +82,7 @@ export function DashboardLayout({ view, setView, today, children, drawerOpen, se
               >
                 <LogOut size={14} />
               </button>
+              </>}
             </div>
           </div>
         </div>
