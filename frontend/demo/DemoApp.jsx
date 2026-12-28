@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { bindAnalytics } from './analytics.mjs'
 import { useInventory } from '../src/hooks/useInventory'
 import { DashboardLayout } from '../src/components/layout/DashboardLayout'
 import { MetricsDashboard } from '../src/components/views/MetricsDashboard'
@@ -10,6 +11,8 @@ const guest = { nome: 'Visitante Demo', role: 'visitante', permissions: { visual
 const auth = { currentUser: guest }
 const views = ['dashboard', 'inventario', 'colaboradores', 'relatorios']
 export default function DemoApp() {
+  const consentRef = useRef(null)
+  useEffect(() => bindAnalytics(consentRef.current), [])
   const inventory = useInventory(guest)
   const [theme, setTheme] = useState('light')
   const [view, setView] = useState(() => views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dashboard')
@@ -23,8 +26,12 @@ export default function DemoApp() {
       toggleTheme={() => setTheme(t => t === 'light' ? 'dark' : 'light')} auth={auth}
       demoViews={views} logoSrc={logo}>
       <p role="note" className="mb-5 px-4 py-3 rounded-lg bg-surface border border-borderLight text-sm text-textMuted">
-        Demonstração somente para consulta · Todos os dados são fictícios · Sem login, servidor ou conexão à IA.
+        Demonstração somente para consulta · Todos os dados são fictícios · Sem login, backend de inventário ou conexão à IA.
       </p>
+      <aside className="mb-5 px-4 py-2 rounded-lg border border-borderLight text-xs text-textMuted print:hidden" aria-label="Privacidade das estatísticas">
+        <label className="flex items-center gap-2 font-medium"><input ref={consentRef} type="checkbox" disabled /> Permitir estatísticas de visita</label>
+        <p className="mt-1">Opcional: o Umami gera métricas de acesso e localização aproximada a partir da conexão, sem cookies de rastreamento ou dados do inventário. Você pode desativar aqui. <a className="underline" href="https://umami.is/privacy-faq" target="_blank" rel="noopener noreferrer">Privacidade do provedor</a>.</p>
+      </aside>
       {view === 'dashboard' && <MetricsDashboard {...inventory} setFilterCat={setFilterCat} setView={setView} />}
       {view === 'inventario' && <InventoryView items={inventory.getFilteredItems(filterCat, filterStatus, searchQ)}
         searchQ={searchQ} setSearchQ={setSearchQ} filterCat={filterCat} setFilterCat={setFilterCat}

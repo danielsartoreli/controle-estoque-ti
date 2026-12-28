@@ -35,3 +35,7 @@ jobs:
         run: npm test
       - name: Build frontend
         run: npm run build
+      - name: Build and validate isolated demo
+        run: |
+          npm --prefix frontend run build:demo
+          npm --prefix frontend run test:demo
