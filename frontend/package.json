@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "build:demo": "vite build --config vite.demo.config.js",
-    "test:demo": "node demo/verify.mjs",
+    "test:demo": "node --test demo/analytics.test.mjs && node demo/verify.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

@@ -170,6 +170,10 @@ npm run build
 
 ---
 
+## Estatísticas de acesso e privacidade
+
+As estatísticas da demonstração pública (GitHub Pages) são opcionais: a caixa **Permitir estatísticas de visita** vem desmarcada na primeira visita e pode ser desmarcada a qualquer momento. A preferência é salva localmente no navegador; Do Not Track e Global Privacy Control são respeitados. Com autorização, o navegador envia um único registro de visualização ao Umami Cloud (domínio e caminho público fixos, título da página, identificador público do site). O serviço estima localização a partir do IP da conexão e processa o agente de usuário; não enviamos pesquisas, parâmetros da URL, fragmentos, referências, dados de formulários, credenciais ou identificadores de pessoas. A coleta não é incluída no frontend de produção, no backend ou na instalação local. O painel de métricas é privado. O plano Hobby retém os dados por até seis meses; consulte a [política e informações de privacidade do Umami](https://umami.is/privacy-faq).
+
 ## Licença
 
 O código original do StockOS está disponível sob a [licença MIT](./LICENSE). Dependências, marcas e demais materiais de terceiros conservam suas respectivas licenças e direitos.
