@@ -13,8 +13,8 @@ export class AssetController {
             const assets = await this.assetService.getAllAssets();
             res.json(assets);
         } catch (error: any) {
-            console.error(error);
-            res.status(500).json({ error: `Erro interno no servidor: ${error.message}` });
+            console.error('Falha no controlador de ativos.');
+            res.status(500).json({ error: 'Erro interno no servidor.' });
         }
     };
 
@@ -23,9 +23,9 @@ export class AssetController {
             const result = await this.assetService.createAsset(req.body, req.user);
             res.json(result);
         } catch (error: any) {
-            console.error(error);
+            console.error('Falha no controlador de ativos.');
             if (error.code === 'ER_DUP_ENTRY') return res.status(400).json({ error: 'Já existe um equipamento cadastrado com este número de patrimônio (assetTag).' });
-            res.status(500).json({ error: `Erro interno no servidor: ${error.message}` });
+            res.status(500).json({ error: 'Erro interno no servidor.' });
         }
     };
 
@@ -34,9 +34,9 @@ export class AssetController {
             const result = await this.assetService.updateAsset(req.params.id as string, req.body, req.user);
             res.json(result);
         } catch (error: any) {
-            console.error(error);
+            console.error('Falha no controlador de ativos.');
             if (error.code === 'ER_DUP_ENTRY') return res.status(400).json({ error: 'Já existe um equipamento cadastrado com este número de patrimônio (assetTag).' });
-            res.status(500).json({ error: `Erro interno no servidor: ${error.message}` });
+            res.status(500).json({ error: 'Erro interno no servidor.' });
         }
     };
 
@@ -45,10 +45,10 @@ export class AssetController {
             const result = await this.assetService.createBulkAssets(req.body.assets);
             res.json(result);
         } catch (error: any) {
-            console.error(error);
+            console.error('Falha no controlador de ativos.');
             if (error.message === 'INVALID_DATA') return res.status(400).json({ error: 'Lista de ativos inválida ou vazia.' });
             if (error.code === 'ER_DUP_ENTRY') return res.status(400).json({ error: 'Já existe um equipamento cadastrado com este número de patrimônio (assetTag) na lista.' });
-            res.status(500).json({ error: `Erro interno no servidor: ${error.message}` });
+            res.status(500).json({ error: 'Erro interno no servidor.' });
         }
     };
 
@@ -57,8 +57,8 @@ export class AssetController {
             const result = await this.assetService.deleteBulkAssets(req.body.ids);
             res.json(result);
         } catch (error: any) {
-            console.error(error);
-            res.status(500).json({ error: `Erro interno no servidor: ${error.message}` });
+            console.error('Falha no controlador de ativos.');
+            res.status(500).json({ error: 'Erro interno no servidor.' });
         }
     };
 
@@ -67,8 +67,8 @@ export class AssetController {
             const result = await this.assetService.deleteAsset(req.params.id as string, req.user);
             res.json(result);
         } catch (error: any) {
-            console.error(error);
-            res.status(500).json({ error: `Erro interno no servidor: ${error.message}` });
+            console.error('Falha no controlador de ativos.');
+            res.status(500).json({ error: 'Erro interno no servidor.' });
         }
     };
 }

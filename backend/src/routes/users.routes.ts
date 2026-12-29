@@ -1,5 +1,6 @@
+import { logApiFailure } from '../middleware/apiErrors.js';
 import { Router } from 'express';
-import { PrismaClient } from '@prisma/client';
+import { Prisma, PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import rateLimit from 'express-rate-limit';
 import { AuthRequest, requireAdmin } from '../middleware/auth.js';
@@ -24,7 +25,7 @@ router.get('/', requireAdmin, async (_req, res) => {
     });
     res.json(users);
   } catch (error) {
-    console.error('Erro ao listar usuários:', error);
+    logApiFailure(res, 'Erro ao listar usuários');
     res.status(500).json({ success: false, message: 'Erro ao listar usuários.' });
   }
 });
@@ -62,7 +63,7 @@ router.post('/', requireAdmin, async (req, res) => {
     const { password: _, ...userInfo } = user;
     res.status(201).json({ success: true, user: userInfo });
   } catch (error) {
-    console.error('Erro ao criar usuário:', error);
+    logApiFailure(res, 'Erro ao criar usuário');
     res.status(500).json({ success: false, message: 'Erro ao criar usuário.' });
   }
 });
@@ -76,8 +77,11 @@ router.delete('/:id', requireAdmin, async (req: AuthRequest, res) => {
     await prisma.user.delete({ where: { id: targetId } });
     res.json({ success: true });
   } catch (error) {
-    console.error('Erro ao remover usuário:', error);
-    res.status(404).json({ success: false, message: 'Usuário não encontrado.' });
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
+      return res.status(404).json({ success: false, message: 'Usuário não encontrado.' });
+    }
+    logApiFailure(res, 'Erro ao remover usuário');
+    res.status(500).json({ success: false, message: 'Erro ao remover usuário.' });
   }
 });
 
@@ -98,8 +102,11 @@ router.post('/:id/reset', requireAdmin, passwordResetLimiter, async (req, res) =
     });
     res.json({ success: true });
   } catch (error) {
-    console.error('Erro ao redefinir senha:', error);
-    res.status(404).json({ success: false, message: 'Usuário não encontrado.' });
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
+      return res.status(404).json({ success: false, message: 'Usuário não encontrado.' });
+    }
+    logApiFailure(res, 'Erro ao redefinir senha');
+    res.status(500).json({ success: false, message: 'Erro ao redefinir senha.' });
   }
 });
 

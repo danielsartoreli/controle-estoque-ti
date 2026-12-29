@@ -1,3 +1,4 @@
+import { logApiFailure } from '../middleware/apiErrors.js';
 import { Router } from 'express';
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
@@ -68,7 +69,7 @@ router.post('/login', loginIpLimiter, loginAccountLimiter, async (req, res) => {
 
     res.json({ success: true, user: userInfo, token });
   } catch (error) {
-    console.error('Login error:', error);
+    logApiFailure(res, 'Login error');
     res.status(500).json({ success: false, message: 'Erro interno durante a autenticação.' });
   }
 });

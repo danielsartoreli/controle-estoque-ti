@@ -1,4 +1,6 @@
+import { apiErrorHandler, CorsOriginError, logApiFailure, requestIdMiddleware } from './middleware/apiErrors.js';
 import 'dotenv/config';
+import { pathToFileURL } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
@@ -11,12 +13,13 @@ import usersRoutes from './routes/users.routes.js';
 import inventoryRoutes from './routes/inventory.routes.js';
 import { corrigirValoresLote } from './services/nfeImportService.js';
 
-const app = express();
+export const app = express();
 const prisma = new PrismaClient();
 
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
 app.use(securityHeadersMiddleware);
+app.use(requestIdMiddleware);
 
 const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:3001,http://localhost:5173,http://localhost:3004,http://localhost:8080')
   .split(',')
@@ -28,10 +31,11 @@ app.use(cors({
     if (!origin || allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
-    return callback(new Error('Origem não permitida pelo CORS.'));
+    return callback(new CorsOriginError());
   },
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  exposedHeaders: ['X-Request-Id']
 }));
 
 // Rate limit global da API (proteção contra DoS e scraping)
@@ -91,7 +95,7 @@ app.get('/api/settings', authenticateToken, async (_req, res) => {
       aiModel: settings.aiModel || 'nvidia/nemotron-4-340b-instruct'
     });
   } catch (error) {
-    console.error('Erro ao buscar configurações:', error);
+    logApiFailure(res, 'Erro ao buscar configurações');
     res.status(500).json({ success: false, message: 'Erro ao carregar configurações.' });
   }
 });
@@ -119,7 +123,7 @@ app.post('/api/settings', authenticateToken, requireAdmin, async (req, res) => {
       aiModel: settings.aiModel
     });
   } catch (error) {
-    console.error('Erro ao salvar configurações:', error);
+    logApiFailure(res, 'Erro ao salvar configurações');
     res.status(500).json({ success: false, message: 'Erro ao salvar configurações.' });
   }
 });
@@ -174,7 +178,7 @@ app.post('/api/ai/chat', authenticateToken, aiChatLimiter, async (req, res) => {
     if (error?.name === 'AbortError') {
       return res.status(504).json({ error: { message: 'Tempo limite excedido ao consultar o provedor de IA.' } });
     }
-    console.error('Erro no proxy de IA:', error);
+    logApiFailure(res, 'Erro no proxy de IA');
     res.status(500).json({ error: { message: 'Erro interno ao processar requisição de IA.' } });
   } finally {
     clearTimeout(timeoutId);
@@ -187,7 +191,7 @@ app.get('/api/transfers', authenticateToken, async (_req, res) => {
     const transfers = await prisma.movimentacao.findMany({ include: { item: true } });
     res.json(transfers);
   } catch (error) {
-    console.error('Erro ao listar movimentações:', error);
+    logApiFailure(res, 'Erro ao listar movimentações');
     res.status(500).json({ success: false, message: 'Erro ao carregar movimentações.' });
   }
 });
@@ -211,7 +215,7 @@ app.post('/api/transfers', authenticateToken, requirePermission('registrar'), as
     });
     res.status(201).json({ success: true, transfer });
   } catch (error) {
-    console.error('Erro ao criar movimentação:', error);
+    logApiFailure(res, 'Erro ao criar movimentação');
     res.status(500).json({ success: false, message: 'Erro ao registrar movimentação.' });
   }
 });
@@ -238,7 +242,7 @@ app.put('/api/transfers/:id', authenticateToken, requirePermission('gerenciar'),
 
     res.json({ success: true, transfer });
   } catch (error) {
-    console.error('Erro ao atualizar movimentação:', error);
+    logApiFailure(res, 'Erro ao atualizar movimentação');
     res.status(500).json({ success: false, message: 'Erro ao atualizar movimentação.' });
   }
 });
@@ -258,7 +262,7 @@ app.delete('/api/transfers/:id', authenticateToken, requirePermission('gerenciar
     await prisma.movimentacao.delete({ where: { id: String(req.params.id) } });
     res.json({ success: true });
   } catch (error) {
-    console.error('Erro ao remover movimentação:', error);
+    logApiFailure(res, 'Erro ao remover movimentação');
     res.status(500).json({ success: false, message: 'Erro ao remover movimentação.' });
   }
 });
@@ -315,7 +319,7 @@ app.post('/api/transfers/bulk', authenticateToken, requirePermission('gerenciar'
 
     res.json({ success: true, count: createdCount });
   } catch (error) {
-    console.error('Erro bulk transfers:', error);
+    logApiFailure(res, 'Erro bulk transfers');
     res.status(500).json({ success: false, message: 'Erro ao importar movimentações.' });
   }
 });
@@ -351,7 +355,7 @@ app.put('/api/colaboradores/update', authenticateToken, requirePermission('geren
 
     res.json({ success: true });
   } catch (error) {
-    console.error('Erro ao atualizar colaborador:', error);
+    logApiFailure(res, 'Erro ao atualizar colaborador');
     res.status(500).json({ success: false, message: 'Erro ao atualizar dados do colaborador.' });
   }
 });
@@ -362,7 +366,7 @@ app.get('/api/comodatos', authenticateToken, async (_req, res) => {
     const comodatos = await prisma.comodato.findMany({ include: { item: true } });
     res.json(comodatos);
   } catch (error) {
-    console.error('Erro ao listar comodatos:', error);
+    logApiFailure(res, 'Erro ao listar comodatos');
     res.status(500).json({ success: false, message: 'Erro ao carregar comodatos.' });
   }
 });
@@ -387,7 +391,7 @@ app.post('/api/comodatos', authenticateToken, requirePermission('registrar'), as
     });
     res.status(201).json({ success: true, comodato });
   } catch (error) {
-    console.error('Erro ao criar comodato:', error);
+    logApiFailure(res, 'Erro ao criar comodato');
     res.status(500).json({ success: false, message: 'Erro ao registrar comodato.' });
   }
 });
@@ -396,15 +400,23 @@ app.post('/api/migrate-printers', authenticateToken, requireAdmin, async (_req, 
   res.status(400).json({ success: false, message: 'Rota de migração legada desativada.' });
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, async () => {
-  console.log(`🚀 Server ready at http://localhost:${PORT}`);
-  try {
-    const fixResult = await corrigirValoresLote(prisma);
-    if (fixResult.totalCorrigidos > 0) {
-      console.log(`✅ [Auto-Correção] ${fixResult.totalCorrigidos} ativos corrigidos de valores de lote para valores unitários reais.`);
-    }
-  } catch (err) {
-    console.warn('Aviso na auto-correção de valores de lote:', err);
-  }
+// Respostas JSON também para rotas desconhecidas e falhas anteriores aos controladores.
+app.use('/api', (_req, res) => {
+  res.status(404).json({ success: false, message: 'Rota não encontrada.' });
 });
+app.use(apiErrorHandler);
+
+const PORT = process.env.PORT || 3000;
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  app.listen(PORT, async () => {
+    console.log(`🚀 Server ready at http://localhost:${PORT}`);
+    try {
+      const fixResult = await corrigirValoresLote(prisma);
+      if (fixResult.totalCorrigidos > 0) {
+        console.log(`✅ [Auto-Correção] ${fixResult.totalCorrigidos} ativos corrigidos de valores de lote para valores unitários reais.`);
+      }
+    } catch (err) {
+      console.warn('Aviso na auto-correção de valores de lote.');
+    }
+  });
+}

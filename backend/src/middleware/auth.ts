@@ -1,3 +1,4 @@
+import { logApiFailure } from './apiErrors.js';
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { PrismaClient } from '@prisma/client';
@@ -60,7 +61,7 @@ export const authenticateToken = (req: AuthRequest, res: Response, next: NextFun
       req.user = dbUser;
       next();
     } catch (dbErr) {
-      console.error('[Auth] Falha ao validar sessão no banco:', dbErr);
+      logApiFailure(res, '[Auth] Falha ao validar sessão no banco');
       return res.status(503).json({ success: false, message: 'Serviço temporariamente indisponível.' });
     }
   });

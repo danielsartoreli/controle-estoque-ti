@@ -1,5 +1,7 @@
 import { PrismaClient } from '@prisma/client';
 
+export class SwapValidationError extends Error {}
+
 export interface SwapParams {
   currentItemId: string;
   newItemId: string;
@@ -22,11 +24,11 @@ export async function executarTrocaEquipamento(
   const { currentItemId, newItemId, motivo, dataTroca } = params;
 
   if (!currentItemId || !newItemId) {
-    throw new Error('É necessário informar o item atual e o novo item do estoque.');
+    throw new SwapValidationError('É necessário informar o item atual e o novo item do estoque.');
   }
 
   if (currentItemId === newItemId) {
-    throw new Error('O novo item não pode ser o mesmo item atual.');
+    throw new SwapValidationError('O novo item não pode ser o mesmo item atual.');
   }
 
   const swapDate = dataTroca || new Date().toLocaleDateString('pt-BR');
@@ -39,11 +41,11 @@ export async function executarTrocaEquipamento(
     });
 
     if (!currentItem) {
-      throw new Error('Equipamento atual não encontrado.');
+      throw new SwapValidationError('Equipamento atual não encontrado.');
     }
 
     if (currentItem.status !== 'SAÍDA' || !currentItem.destinatario) {
-      throw new Error('O equipamento atual não está em uso por nenhum colaborador.');
+      throw new SwapValidationError('O equipamento atual não está em uso por nenhum colaborador.');
     }
 
     // 2. Obter novo item do estoque
@@ -52,11 +54,11 @@ export async function executarTrocaEquipamento(
     });
 
     if (!newItem) {
-      throw new Error('Novo equipamento não encontrado no estoque.');
+      throw new SwapValidationError('Novo equipamento não encontrado no estoque.');
     }
 
     if (newItem.status !== 'ESTOQUE') {
-      throw new Error('O novo equipamento selecionado não está mais disponível em estoque.');
+      throw new SwapValidationError('O novo equipamento selecionado não está mais disponível em estoque.');
     }
 
     const colaborador = currentItem.destinatario;
