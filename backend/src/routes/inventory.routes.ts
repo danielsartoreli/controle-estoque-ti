@@ -1,8 +1,9 @@
+import { logApiFailure } from '../middleware/apiErrors.js';
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
-import { PrismaClient } from '@prisma/client';
+import { Prisma, PrismaClient } from '@prisma/client';
 import { processarNotasFiscais, corrigirValoresLote } from '../services/nfeImportService.js';
-import { executarTrocaEquipamento } from '../services/swapService.js';
+import { executarTrocaEquipamento, SwapValidationError } from '../services/swapService.js';
 import { requirePermission } from '../middleware/auth.js';
 
 const router = Router();
@@ -37,7 +38,7 @@ router.get('/', async (_req, res) => {
     const items = await prisma.item.findMany();
     res.json(items);
   } catch (error) {
-    console.error('Erro ao listar inventário:', error);
+    logApiFailure(res, 'Erro ao listar inventário');
     res.status(500).json({ success: false, message: 'Erro ao carregar inventário.' });
   }
 });
@@ -51,7 +52,7 @@ router.post('/import-nfe', requirePermission('gerenciar'), bulkImportLimiter, as
     const resultado = await processarNotasFiscais(prisma, payload);
     res.json({ success: true, resultado });
   } catch (error) {
-    console.error('Erro ao processar notas fiscais:', error);
+    logApiFailure(res, 'Erro ao processar notas fiscais');
     res.status(500).json({ success: false, message: 'Erro ao processar notas fiscais.' });
   }
 });
@@ -61,7 +62,7 @@ router.post('/fix-batch-prices', requirePermission('gerenciar'), bulkImportLimit
     const resultado = await corrigirValoresLote(prisma);
     res.json({ success: true, resultado });
   } catch (error) {
-    console.error('Erro ao corrigir valores de lote:', error);
+    logApiFailure(res, 'Erro ao corrigir valores de lote');
     res.status(500).json({ success: false, message: 'Erro ao corrigir valores de lote.' });
   }
 });
@@ -80,8 +81,11 @@ router.post('/swap', requirePermission('gerenciar'), async (req, res) => {
     });
     res.json({ success: true, result });
   } catch (error) {
-    console.error('Erro na troca de equipamento:', error);
-    res.status(400).json({ success: false, message: 'Não foi possível concluir a troca de equipamento.' });
+    if (error instanceof SwapValidationError) {
+      return res.status(400).json({ success: false, message: 'Não foi possível concluir a troca de equipamento.' });
+    }
+    logApiFailure(res, 'Erro na troca de equipamento');
+    res.status(500).json({ success: false, message: 'Não foi possível concluir a troca de equipamento.' });
   }
 });
 
@@ -93,7 +97,7 @@ router.get('/manutencoes/stats', async (_req, res) => {
     const totalCusto = manutencoes.reduce((sum, m) => sum + (m.custo || 0), 0);
     res.json({ success: true, totalCusto, totalRegistros: manutencoes.length });
   } catch (error) {
-    console.error('Erro ao calcular estatísticas de manutenção:', error);
+    logApiFailure(res, 'Erro ao calcular estatísticas de manutenção');
     res.status(500).json({ success: false, message: 'Erro ao carregar estatísticas de manutenção.' });
   }
 });
@@ -116,7 +120,7 @@ router.post('/', requirePermission('registrar'), async (req, res) => {
     });
     res.status(201).json({ success: true, item });
   } catch (error) {
-    console.error('Erro ao criar item:', error);
+    logApiFailure(res, 'Erro ao criar item');
     res.status(500).json({ success: false, message: 'Erro ao cadastrar ativo.' });
   }
 });
@@ -144,7 +148,7 @@ router.post('/bulk', requirePermission('gerenciar'), bulkImportLimiter, async (r
     );
     res.status(201).json({ success: true, count: created.length });
   } catch (error) {
-    console.error('Erro na importação em massa:', error);
+    logApiFailure(res, 'Erro na importação em massa');
     res.status(500).json({ success: false, message: 'Erro ao importar itens.' });
   }
 });
@@ -213,7 +217,7 @@ router.post('/checkout/bulk', requirePermission('registrar'), async (req, res) =
 
     res.json({ success: true, count: result.count });
   } catch (error) {
-    console.error('Erro ao registrar saída em lote:', error);
+    logApiFailure(res, 'Erro ao registrar saída em lote');
     res.status(500).json({ success: false, message: 'Não foi possível registrar a saída em lote.' });
   }
 });
@@ -249,7 +253,7 @@ router.put('/:id', requirePermission('registrar'), async (req, res) => {
 
     res.json({ success: true, item });
   } catch (error) {
-    console.error('Erro ao atualizar ativo:', error);
+    logApiFailure(res, 'Erro ao atualizar ativo');
     res.status(500).json({ success: false, message: 'Erro ao atualizar ativo.' });
   }
 });
@@ -286,7 +290,7 @@ router.put('/:id/return', requirePermission('registrar'), async (req, res) => {
 
     res.json({ success: true, item });
   } catch (error) {
-    console.error('Erro ao registrar devolução:', error);
+    logApiFailure(res, 'Erro ao registrar devolução');
     res.status(500).json({ success: false, message: 'Erro ao registrar devolução.' });
   }
 });
@@ -296,8 +300,11 @@ router.delete('/:id', requirePermission('gerenciar'), async (req, res) => {
     await prisma.item.delete({ where: { id: String(req.params.id) } });
     res.json({ success: true });
   } catch (error) {
-    console.error('Erro ao excluir ativo:', error);
-    res.status(404).json({ success: false, message: 'Ativo não encontrado.' });
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
+      return res.status(404).json({ success: false, message: 'Ativo não encontrado.' });
+    }
+    logApiFailure(res, 'Erro ao excluir ativo');
+    res.status(500).json({ success: false, message: 'Erro ao excluir ativo.' });
   }
 });
 
@@ -353,7 +360,7 @@ router.post('/:id/manutencao', requirePermission('registrar'), async (req, res) 
 
     res.json({ success: true, manutencao, item: updatedItem });
   } catch (error) {
-    console.error('Erro ao abrir manutenção:', error);
+    logApiFailure(res, 'Erro ao abrir manutenção');
     res.status(500).json({ success: false, message: 'Erro ao registrar envio para manutenção.' });
   }
 });
@@ -402,7 +409,7 @@ router.put('/:id/manutencao/return', requirePermission('registrar'), async (req,
 
     res.json({ success: true, item: updatedItem });
   } catch (error) {
-    console.error('Erro ao finalizar manutenção:', error);
+    logApiFailure(res, 'Erro ao finalizar manutenção');
     res.status(500).json({ success: false, message: 'Erro ao concluir manutenção.' });
   }
 });

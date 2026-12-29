@@ -51,8 +51,7 @@ export class SystemService {
             clearTimeout(timeoutId);
 
             if (!response.ok) {
-                const errText = await response.text();
-                console.error(`NVIDIA API Error status ${response.status}:`, errText);
+                console.error(`NVIDIA API Error status ${response.status}`);
                 if (response.status === 429) {
                     return 'Limite de requisicoes atingido na API NVIDIA. Tente novamente em breve.';
                 }
@@ -71,7 +70,7 @@ export class SystemService {
                 console.error('NVIDIA API Call timed out after 8s');
                 return 'Tempo de resposta excedido ao comunicar com a IA.';
             }
-            console.error('NVIDIA API Fetch Error:', error);
+            console.error('NVIDIA API Fetch Error');
             return 'Erro ao comunicar com o serviço de IA.';
         }
     }
@@ -116,12 +115,12 @@ export class SystemService {
             }
             return {
                 success: false,
-                message: `Resposta inesperada da API NVIDIA: ${testResult}`
+                message: 'Resposta inesperada da API NVIDIA.'
             };
         } catch (err: any) {
             return {
                 success: false,
-                message: `Falha no teste da NVIDIA API: ${err.message || err}`
+                message: 'Falha no teste da NVIDIA API.'
             };
         }
     }

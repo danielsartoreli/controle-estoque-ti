@@ -117,6 +117,7 @@ flowchart LR
 | **Autenticação & RBAC** | JWT com validação de usuário ativo e permissões no banco a cada requisição (revogação imediata), `requireAdmin` para usuários/configurações e `requirePermission` (`registrar` / `gerenciar`) nas rotas de escrita/exclusão. |
 | **SQL Injection** | 100% consultas parametrizadas (Prisma ORM e placeholders `?`/`$n` com validação estrita de identificadores). |
 | **SSRF, XSS & Injection** | Allowlist estrita de domínio no proxy de IA (`.nvidia.com`), validação estrita de alvos de rede antes de `ping`, allowlist contra *mass assignment* e ausência de `document.write`/`eval`. |
+| **Tratamento de erros da API** | Respostas JSON sem detalhes internos, códigos HTTP específicos para falhas de entrada e erros inesperados, logs de falhas sem corpo/credenciais e identificador de correlação `X-Request-Id` gerado pelo servidor. Testes automatizados com falhas simuladas, conforme o [guia OWASP de tratamento de erros](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html). |
 | **Headers & Segredos** | `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `HSTS` em HTTPS (Express + Nginx), `x-powered-by`/`server_tokens` desativados, CORS restrito (`CORS_ORIGIN`) e mascaramento de chaves de API. |
 
 ---
